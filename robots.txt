@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dcanadian.github.io/biblescribe-site/sitemap.xml

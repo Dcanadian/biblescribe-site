@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BibleScribe — Scripture, with room for you.</title>
+  <meta name="description" content="A native iPad Bible study workspace built for Apple Pencil. Read Scripture, write in the margins, explore original languages, and keep your study private.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://dcanadian.github.io/biblescribe-site/">
+  <meta property="og:title" content="BibleScribe — Touch the Word">
+  <meta property="og:description" content="Read and annotate the Bible for free on iPad with Apple Pencil and open-source study tools.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dcanadian.github.io/biblescribe-site/">
+  <meta property="og:image" content="https://dcanadian.github.io/biblescribe-site/assets/hero-landscape-light.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BibleScribe — Touch the Word">
+  <meta name="twitter:description" content="Read and annotate the Bible for free on iPad with Apple Pencil and open-source study tools.">
+  <meta name="twitter:image" content="https://dcanadian.github.io/biblescribe-site/assets/hero-landscape-light.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BibleScribe",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "ReferenceApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://dcanadian.github.io/biblescribe-site/"
+  }
+  </script>
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <link rel="stylesheet" href="styles.css?v=17">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/app-icon.png" width="28" height="28" alt="">
+        <span>BibleScribe</span>
+      </a>
+      <div class="header-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" aria-current="page">Overview</a>
+          <a href="docs.html">Docs</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="tile tile-hero tile-main">
+      <div class="tile-inner">
+        <div class="tile-header">
+          <p class="eyebrow">Made for iPad and Apple Pencil</p>
+          <h1 class="hero-display">Touch the Word</h1>
+          <p class="lead">Read and annotate the Bible for free with powerful open-source study tools.</p>
+          <div class="cta-row">
+            <a class="btn-pill-primary" href="#study">Explore features</a>
+            <a class="btn-pill-secondary" href="docs.html">Tutorial Docs</a>
+          </div>
+          <p class="meta-note">iPadOS 27 &middot; Public-domain translations &middot; Private iCloud backup</p>
+        </div>
+
+        <div class="product-stage hero-stage">
+          <button class="shot-trigger hero-img-landscape" type="button" data-base="hero-landscape" data-image="hero-landscape-light.webp" data-title="BibleScribe on iPad with Apple Pencil" aria-label="Enlarge BibleScribe landscape iPad and Apple Pencil mockup">
+            <img class="product-shot hero-isolated" src="assets/hero-landscape-light.webp" data-light="assets/hero-landscape-light.webp" data-dark="assets/hero-landscape-dark.webp" alt="Landscape iPad Pro with Apple Pencil attached displaying John 1 KJV in BibleScribe" fetchpriority="high">
+          </button>
+          <button class="shot-trigger hero-img-portrait" type="button" data-base="hero-portrait" data-image="hero-portrait-light.webp" data-title="BibleScribe on iPad with Apple Pencil" aria-label="Enlarge BibleScribe portrait iPad and Apple Pencil mockup">
+            <img class="product-shot hero-isolated" src="assets/hero-portrait-light.webp" data-light="assets/hero-portrait-light.webp" data-dark="assets/hero-portrait-dark.webp" alt="Portrait iPad Pro with Apple Pencil attached displaying John 1 KJV in BibleScribe" fetchpriority="high">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pencil" class="tile tile-alt">
+      <div class="tile-inner wide">
+        <div class="tile-header">
+          <h2 class="display-lg">Do the write thing.</h2>
+          <p class="lead">Draw, write, underline, highlight, and interact with total freedom across two different viewing modes. <a class="text-link" href="docs.html">See the docs.</a></p>
+        </div>
+
+        <div class="product-stage two-up">
+          <div>
+            <button class="shot-trigger" type="button" data-base="writing" data-image="writing-light.webp" data-title="Reader View" aria-label="Enlarge Reader View screenshot">
+              <img class="product-shot" loading="lazy" src="assets/writing-light.webp" data-light="assets/writing-light.webp" data-dark="assets/writing-dark.webp" alt="BibleScribe Reader View with PencilKit drawing tools and John 1 notes">
+            </button>
+            <p class="shot-caption">Reader View</p>
+          </div>
+          <div>
+            <button class="shot-trigger" type="button" data-base="canvas" data-image="canvas-light.webp" data-title="Canvas View" aria-label="Enlarge Canvas View screenshot">
+              <img class="product-shot" loading="lazy" src="assets/canvas-light.webp" data-light="assets/canvas-light.webp" data-dark="assets/canvas-dark.webp" alt="BibleScribe Canvas View zoomed in on John 1:1 showing dot-grid background and margin notes">
+            </button>
+            <p class="shot-caption">Canvas View</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="study" class="tile tile-main">
+      <div class="tile-inner wide">
+        <div class="tile-header">
+          <h2 class="display-lg">A whole study library.</h2>
+          <p class="lead">Original-language lexicon, cross-references, and search in landscape view—right beside the passage.</p>
+        </div>
+
+        <div class="apple-strip-wrap">
+          <div id="feature-strip" class="apple-strip" role="region" aria-label="BibleScribe study features"></div>
+          <div class="strip-controls" aria-label="Carousel navigation">
+            <button id="strip-prev" class="carousel-arrow" type="button" aria-label="Previous feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button id="strip-next" class="carousel-arrow" type="button" aria-label="Next feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="details" class="tile tile-alt">
+      <div class="tile-inner wide">
+        <div class="bento-header">
+          <h2 class="display-lg">Built around your reading.<br>Thoughtful, down to the details.</h2>
+          <p class="lead">Everything you need for daily, offline-first Scripture study.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-center">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <p class="bento-body"><strong>Multiple Bible versions.</strong> Read across KJV, ASV, YLT, and BSB—each remembering your reading position.</p>
+          </article>
+
+          <article class="bento-card bento-center">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <p class="bento-body"><strong>Fast, smart search.</strong> Jump straight to any reference or search phrases across Scripture in an instant.</p>
+          </article>
+
+          <article class="bento-card bento-center">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            </div>
+            <p class="bento-body"><strong>Five typefaces. White &amp; Night themes.</strong> Adjust text size, choose your font, and switch cleanly between light and dark.</p>
+          </article>
+
+          <article class="bento-card bento-center">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+            </div>
+            <p class="bento-body"><strong>Export PDFs with your notes.</strong> Save or share annotated chapters with all your Apple Pencil ink intact.</p>
+          </article>
+
+          <article class="bento-card bento-center">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <p class="bento-body"><strong>Import extra resources.</strong> Add compatible study packs and restore portable study archives anytime.</p>
+          </article>
+
+          <article class="bento-card bento-center">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <p class="bento-body"><strong>Offline &amp; private iCloud backup.</strong> Study without Wi-Fi and optionally back up to your private iCloud account.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="tile tile-main">
+      <div class="tile-inner">
+        <div class="faq-block">
+          <h3>Frequently asked questions</h3>
+          <details>
+            <summary>Is BibleScribe free?<span>+</span></summary>
+            <p>Yes. BibleScribe is completely free with no ads or subscriptions. Building and distributing the app costs about $400 USD per year—if you would like to donate toward that cost, please email <a class="text-link" href="mailto:6g16cqtch@mozmail.com">6g16cqtch@mozmail.com</a>.</p>
+          </details>
+          <details>
+            <summary>What if I find a bug?<span>+</span></summary>
+            <p>Please report bugs by emailing <a class="text-link" href="mailto:6g16cqtch@mozmail.com">6g16cqtch@mozmail.com</a> or opening an issue on <a class="text-link" href="https://github.com/Dcanadian/biblescribe-site/issues" rel="noopener noreferrer">GitHub Issues</a>.</p>
+          </details>
+          <details>
+            <summary>What devices does BibleScribe support?<span>+</span></summary>
+            <p>BibleScribe is a native iPad-only app built for iPadOS 27 and optimized for Apple Pencil.</p>
+          </details>
+          <details>
+            <summary>How is my study data stored and backed up?<span>+</span></summary>
+            <p>Your notes, highlights, bookmarks, handwriting, reading history, and preferences are stored locally on your iPad. If you enable iCloud backup, data is saved to your private iCloud account. Read the full <a class="text-link" href="privacy.html">Privacy Policy</a>.</p>
+          </details>
+          <details>
+            <summary>Where can I learn how to use the tools?<span>+</span></summary>
+            <p>Visit the <a class="text-link" href="docs.html">Docs page</a> for all interactive tutorial walkthroughs and tips.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h4>BibleScribe</h4>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="docs.html">Docs &amp; Tutorials</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Privacy &amp; Data</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="privacy.html#icloud">iCloud Backup</a></li>
+            <li><a href="privacy.html#control">Control &amp; Deletion</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#support">FAQ</a></li>
+            <li><a href="mailto:6g16cqtch@mozmail.com">6g16cqtch@mozmail.com</a></li>
+            <li><a href="https://github.com/Dcanadian/biblescribe-site/issues" rel="noopener noreferrer">GitHub Issues</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span>BibleScribe is provided “as is” without warranty of any kind. The developer is not liable for any damages or data loss arising from use of the app.</span>
+        <span>Copyright &copy; 2026 BibleScribe</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <h2 id="lightbox-title">BibleScribe</h2>
+      <button id="close-lightbox" class="btn-icon-circle" type="button" aria-label="Close enlarged screenshot">&times;</button>
+    </div>
+    <img id="lightbox-image" alt="">
+    <p>Actual BibleScribe app &middot; iPad capture</p>
+  </dialog>
+
+  <script src="app.js?v=17"></script>
+</body>
+</html>

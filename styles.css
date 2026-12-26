@@ -217,6 +217,23 @@ summary:focus-visible {
   transition: transform 0.15s ease;
 }
 
+.btn-pill-disabled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--canvas-alt);
+  color: var(--ink-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: 9999px;
+  padding: 11px 22px;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -0.374px;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
 .btn-pill-primary:active,
 .btn-pill-secondary:active,
 .option-chip:active,

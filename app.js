@@ -1,4 +1,5 @@
 const THEME_KEY = 'biblescribe-site-theme';
+const systemDarkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
 const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
@@ -7,11 +8,30 @@ function getTheme() {
   return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
+function getSystemTheme() {
+  return systemDarkQuery && systemDarkQuery.matches ? 'dark' : 'light';
+}
+
+function getSavedTheme() {
   try {
-    localStorage.setItem(THEME_KEY, theme);
-  } catch {}
+    const saved = localStorage.getItem(THEME_KEY);
+    return saved === 'dark' || saved === 'light' ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function applyTheme(theme, persist = false) {
+  document.documentElement.setAttribute('data-theme', theme);
+  if (persist) {
+    try {
+      if (theme === getSystemTheme()) {
+        localStorage.removeItem(THEME_KEY);
+      } else {
+        localStorage.setItem(THEME_KEY, theme);
+      }
+    } catch {}
+  }
 
   const toggleBtn = document.querySelector('#theme-toggle');
   if (toggleBtn) {
@@ -34,18 +54,25 @@ function applyTheme(theme) {
   }
 }
 
-let initialTheme = 'light';
-try {
-  if (localStorage.getItem(THEME_KEY) === 'dark') {
-    initialTheme = 'dark';
+applyTheme(getSavedTheme() || getSystemTheme(), false);
+
+if (systemDarkQuery) {
+  const onSystemChange = (event) => {
+    if (!getSavedTheme()) {
+      applyTheme(event.matches ? 'dark' : 'light', false);
+    }
+  };
+  if (systemDarkQuery.addEventListener) {
+    systemDarkQuery.addEventListener('change', onSystemChange);
+  } else if (systemDarkQuery.addListener) {
+    systemDarkQuery.addListener(onSystemChange);
   }
-} catch {}
-applyTheme(initialTheme);
+}
 
 const toggleBtn = document.querySelector('#theme-toggle');
 if (toggleBtn) {
   toggleBtn.addEventListener('click', () => {
-    applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+    applyTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
   });
 }
 

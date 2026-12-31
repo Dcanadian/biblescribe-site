@@ -36,18 +36,12 @@ function applyTheme(theme, persist = false) {
   const toggleBtn = document.querySelector('#theme-toggle');
   if (toggleBtn) {
     toggleBtn.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
-    toggleBtn.setAttribute('aria-pressed', String(theme === 'dark'));
     toggleBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   }
 
   document.querySelectorAll('img[data-light][data-dark]').forEach((img) => {
     img.src = theme === 'dark' ? img.dataset.dark : img.dataset.light;
   });
-
-  const galleryTrigger = document.querySelector('#gallery-trigger');
-  if (galleryTrigger && galleryTrigger.dataset.base) {
-    galleryTrigger.dataset.image = `${galleryTrigger.dataset.base}-${theme}.webp`;
-  }
 
   if (typeof window.refreshDocFrames === 'function') {
     window.refreshDocFrames();
@@ -76,75 +70,15 @@ if (toggleBtn) {
   });
 }
 
-const features = [
-  {
-    name: 'Original languages',
-    title: 'Lexicon & Strong’s entries',
-    text: 'Explore Hebrew and Greek words, transliterations, meanings, and the passages where each word appears.',
-    base: 'lexicon',
-    caption: 'Original words in landscape view beside the passage.'
-  },
-  {
-    name: 'Cross-references',
-    title: 'See connections in Scripture',
-    text: 'Follow related passages from the verse you are reading and jump directly to a reference.',
-    base: 'crossrefs',
-    caption: 'Let one passage lead you to another.'
-  },
-  {
-    name: 'Search Scripture',
-    title: 'Reference & full-text search',
-    text: 'Look up references and search Bible text, then jump straight into the chapter.',
-    base: 'search',
-    caption: 'From a remembered phrase to the full chapter.'
-  },
-  {
-    name: 'Canvas',
-    title: 'Zoomed dot-grid Canvas',
-    text: 'Open Canvas to pan and zoom around Scripture with your ink and margin notes anchored to the text.',
-    base: 'canvas',
-    caption: 'Zoomed in on John 1 with margin notes and dot-grid Canvas.'
-  },
-  {
-    name: 'Pencil & writing spaces',
-    title: 'Write directly on the page',
-    text: 'Draw, underline, and highlight with Apple Pencil, or insert blank writing space between verses.',
-    base: 'writing',
-    caption: 'PencilKit ink that stays anchored to verses.'
-  },
-  {
-    name: 'Reading appearance',
-    title: 'White or Night mode',
-    text: 'Adjust type size, choose a typeface, and switch cleanly between White and Night.',
-    base: 'appearance',
-    caption: 'Crisp White and Night reading themes.'
-  }
-];
-
 const strip = document.querySelector('#feature-strip');
 const stripPrev = document.querySelector('#strip-prev');
 const stripNext = document.querySelector('#strip-next');
 
 if (strip) {
-  const theme = getTheme();
-  features.forEach((item) => {
-    const card = document.createElement('article');
-    card.className = 'strip-card';
-    card.innerHTML = `
-      <div class="strip-media">
-        <button class="shot-trigger" type="button" data-base="${item.base}" data-image="${item.base}-${theme}.webp" data-title="${item.title}" aria-label="Enlarge ${item.name} screenshot">
-          <img src="assets/${item.base}-${theme}.webp" data-light="assets/${item.base}-light.webp" data-dark="assets/${item.base}-dark.webp" alt="BibleScribe iPad screenshot: ${item.title}" loading="lazy">
-        </button>
-      </div>
-      <p class="strip-copy"><strong>${item.name}.</strong> ${item.text}</p>
-    `;
-    strip.appendChild(card);
-  });
-
   function stepStrip(dir) {
     const card = strip.querySelector('.strip-card');
     const step = card ? card.offsetWidth + 24 : 500;
-    strip.scrollBy({ left: dir * step, behavior: 'smooth' });
+    strip.scrollBy({ left: dir * step });
   }
 
   stripPrev?.addEventListener('click', () => stepStrip(-1));
@@ -237,7 +171,7 @@ if (docCards.length > 0) {
     }
 
     if (playBtn) {
-      playBtn.addEventListener('click', playVideo);
+      playBtn.addEventListener('click', () => (video.paused ? playVideo() : pauseVideo()));
     }
 
     if (video) {

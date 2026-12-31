@@ -74,11 +74,13 @@ button {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 a:focus-visible,
 button:focus-visible,
-summary:focus-visible {
+summary:focus-visible,
+.apple-strip:focus-visible {
   outline: 2px solid var(--primary-focus);
   outline-offset: 2px;
 }
@@ -215,23 +217,6 @@ summary:focus-visible {
   letter-spacing: -0.374px;
   cursor: pointer;
   transition: transform 0.15s ease;
-}
-
-.btn-pill-disabled {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--canvas-alt);
-  color: var(--ink-subtle);
-  border: 1px solid var(--hairline);
-  border-radius: 9999px;
-  padding: 11px 22px;
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1.24;
-  letter-spacing: -0.374px;
-  cursor: not-allowed;
-  opacity: 0.72;
 }
 
 .btn-pill-primary:active,
@@ -619,7 +604,7 @@ html[data-theme="dark"] .bento-card {
   margin: 0 auto;
 }
 
-.faq-block h3 {
+.faq-block h2 {
   font-family: var(--font-display);
   font-size: 32px;
   font-weight: 600;
@@ -787,6 +772,10 @@ html[data-theme="dark"] .doc-play-overlay {
   pointer-events: none;
 }
 
+.doc-card.is-playing .doc-play-overlay:focus-visible {
+  opacity: 1;
+}
+
 .doc-expand-btn {
   position: absolute;
   right: 10px;
@@ -836,7 +825,7 @@ html[data-theme="dark"] .doc-play-overlay {
   border-bottom: 1px solid var(--hairline);
 }
 
-.footer-col h4 {
+.footer-col h2 {
   font-size: 14px;
   font-weight: 600;
   line-height: 1.29;
@@ -1010,6 +999,11 @@ dialog > p {
     font-size: 13px;
   }
 
+  /* The logo already links to Overview. */
+  .nav-links a[href="index.html"] {
+    display: none;
+  }
+
   h1.hero-display {
     font-size: 34px;
   }
@@ -1029,5 +1023,9 @@ dialog > p {
   }
   * {
     transition: none !important;
+  }
+
+  .apple-strip {
+    scroll-behavior: auto;
   }
 }

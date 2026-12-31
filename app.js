@@ -127,11 +127,11 @@ if (docCards.length > 0) {
   const players = [];
 
   function videoSrc(name) {
-    return `assets/tutorial-videos/${name}-${getTheme()}.mp4`;
+    return `assets/tutorial-videos/${name}-${getTheme()}.mp4?v=23`;
   }
 
   function posterSrc(name) {
-    return `assets/tutorial-videos/${name}-${getTheme()}.webp`;
+    return `assets/tutorial-videos/${name}-${getTheme()}.webp?v=23`;
   }
 
   docCards.forEach((card) => {
